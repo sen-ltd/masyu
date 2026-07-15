@@ -114,3 +114,11 @@ tools/generate.mts — loop-growth + pearl-selection generator
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/masyu/
+- 📝 記事: https://qiita.com/sen-ltd/items/11036ec781a61d7590ef
+- 📝 dev.to: https://dev.to/sendotltd/solving-masyu-with-constraint-propagation-an-edge-model-local-patterns-a-closure-guard-and-a-36g2
+<!-- /sen-publish:links -->
