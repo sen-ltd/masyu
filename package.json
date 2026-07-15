@@ -1,0 +1,19 @@
+{
+  "name": "masyu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Masyu (ましゅ) with a single-loop constraint-propagation solver: grid edges are ON/OFF bits, every cell has degree 0 or 2, pearls pin their local edge patterns (white runs straight with a turn beside it, black turns with straight neighbours), propagation runs to a fixpoint, a closure guard kills loops that close early, then a fewest-options backtracking search proves every bundled board has a single loop. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

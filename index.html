@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masyu — a solver that proves each board has one loop</title>
+    <meta
+      name="description"
+      content="Masyu (ましゅ) with a single-loop constraint-propagation solver: grid edges are ON/OFF bits, every cell has degree 0 or 2, white pearls run straight, black pearls turn with straight neighbours, propagation runs to a fixpoint, a closure guard kills loops that close early, then a fewest-options backtracking search proves every bundled board has a single loop."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Ma<span>syu</span></h1>
+        <p class="sub">
+          Draw one closed loop through every pearl. It must pass
+          <strong>straight</strong> through a <em>white</em> circle and
+          <strong>turn</strong> on a <em>black</em> one — with straight lines on
+          each side of every black. Click the gap between two cells to lay a
+          segment, again for a × mark, once more to clear.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <svg id="board" aria-label="masyu board"></svg>
+      </div>
+
+      <div class="hud">
+        <span id="status"></span>
+      </div>
+
+      <div class="controls">
+        <label>Board
+          <select id="puzzle"></select>
+        </label>
+        <button id="hint">Hint</button>
+        <button id="solve">Solve</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <p class="note">
+        The solver models the loop by its <strong>edges</strong> — one bit each,
+        <em>in the loop</em> or not. A <strong>sound propagation</strong> pass
+        runs to a <strong>fixpoint</strong>: every cell's edges must match one of
+        its legal <strong>local patterns</strong> (a <em>white</em> ○ runs
+        straight, a <em>black</em> ● turns), and a black pearl <strong>forces the
+        cell just beyond each arm to run straight</strong>. A
+        <strong>closure guard</strong> kills any loop that closes before it has
+        swallowed every pearl. Neither step ever guesses. When logic stalls, a
+        <strong>fewest-options search</strong> extends an existing loop fragment,
+        lets propagation prune, and counts solutions — every bundled board is
+        drawn as its own finished loop, and the test suite asserts the solver
+        re-derives <em>exactly one</em> answer.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
